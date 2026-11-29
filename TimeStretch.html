@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time stretcher — Hrishikesh Raj</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&amp;family=DM+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#0b0b0a;color:#ebe6dc;font-family:Manrope,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:#ebe6dc;text-decoration:none;transition:color .4s ease}
+a:hover{color:#c9a25a}
+::selection{background:#ebe6dc;color:#0b0b0a}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.muted{color:#77736c}
+.wrap{max-width:1230px;margin:0 auto}
+.navl{color:#8a8780;padding:10px 0}.navl:hover{color:#c9a25a}
+.fade{opacity:0;animation:fade 1.4s ease forwards}.d1{animation-delay:.35s}.d2{animation-delay:.6s}
+@keyframes fade{to{opacity:1}}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:inline-block;transform:translateY(110%);animation:up 1.3s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes up{to{transform:none}}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #2a2a27;border-radius:22px;padding:3px}
+.seg button{background:none;border:0;color:#77736c;font:inherit;font-size:12.5px;padding:8px 16px;min-height:38px;border-radius:19px;cursor:pointer;transition:color .3s ease,background .3s ease}
+.seg button:hover{color:#c9c7c0}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:#c9a25a;color:#121110 !important;transform:scale(1.07);font-weight:500;box-shadow:0 6px 18px -8px rgba(201,162,90,.7)}.seg button{transition:color .3s ease,background .3s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.play{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid #3a3936;background:none;color:#ebe6dc;cursor:pointer;font:inherit;font-size:13px;transition:border-color .3s ease}
+.play:hover:not(:disabled){border-color:#ebe6dc}
+.play:disabled{opacity:.35;cursor:default}
+.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border:1px solid #2a2a27;border-radius:19px;color:#c9c7c0;cursor:pointer;font-size:12.5px;transition:border-color .3s ease}
+.btn:hover{border-color:#8a8780}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=range]{width:100%;accent-color:#c9a25a;height:28px}
+input[type=range]:disabled{opacity:.3}
+select{background:#121211;color:#ebe6dc;border:1px solid #2a2a27;border-radius:19px;font:inherit;font-size:12.5px;padding:0 14px;min-height:38px}
+select:disabled{opacity:.3}
+.lab{display:block;color:#4f4d48;margin-bottom:8px;font-size:12px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.sgrid{display:grid;grid-template-columns:44px minmax(0,1fr);row-gap:6px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;padding-right:8px;text-align:right}
+.xax{display:flex;justify-content:space-between;font-size:10.5px}
+.srow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #1a1a18;color:#c9c7c0}
+.code{max-height:560px;overflow:auto;background:#101010;border:1px solid #1a1a18;padding:14px 0;font:11.5px/1.75 "DM Mono",ui-monospace,monospace;color:#c9c7c0}
+.cl{display:grid;grid-template-columns:52px minmax(0,1fr);white-space:pre}
+.cl .no{color:#3d3c38;text-align:right;padding-right:18px;user-select:none}
+.cl .tx{padding-right:20px}
+.cl .cm{color:#77736c}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+details summary{cursor:pointer;list-style:none;color:#8a8780;padding:8px 0}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:#ebe6dc}
+pre{margin:10px 0 0;overflow-x:auto;background:#121211;padding:20px 22px;font:11.5px/1.75 'DM Mono',ui-monospace,monospace;color:#a9a69f}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,.btn:focus-within{outline:1px solid #ebe6dc;outline-offset:3px}
+.hrow{display:grid;grid-template-columns:120px 220px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid #1a1a18;align-items:baseline}
+@media (max-width:760px){.hrow{grid-template-columns:48px minmax(0,1fr)}.hrow>p{grid-column:2}}
+.prow{display:grid;grid-template-columns:120px 160px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid #1a1a18;align-items:baseline}
+.steps .prow{grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr)}
+@media (max-width:760px){.prow,.steps .prow{grid-template-columns:72px minmax(0,1fr)}.prow>:nth-child(3){grid-column:2}}
+@media (max-width:760px){.ctrl,.specs,.notes{grid-template-columns:minmax(0,1fr)}.spec{height:170px}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;opacity:1;transform:none !important}}
+.cap{font-size:11px;font-weight:400}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:18px;border-top:1px solid #1e1e1c}
+.meta div{display:flex;flex-direction:column;gap:4px}
+.nextp{color:#ebe6dc;transition:color .6s ease}.nextp:hover{color:#4a4945}
+@media (max-width:640px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hnav{grid-template-columns:minmax(0,1fr) auto !important}.hnav .yr{display:none}}
+.play{border-color:#c9a25a !important;color:#c9a25a !important;transition:background .3s ease,color .3s ease}
+.play:hover{background:#c9a25a !important;color:#0b0b0a !important}
+.seg[aria-label=Effect] button[aria-pressed=true],.seg[aria-label=Signal] button[aria-pressed=true]{background:#c9a25a;color:#121110}
+.seg[role=tablist] button[aria-pressed=true]{background:#ebe6dc;color:#0b0b0a}
+.code{border-color:#232220 !important}
+.code .cm{color:#77736c}
+.code .no{color:#3d3c38}
+
+.tnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:56px;font-size:11px}
+.tnav nav{display:flex;gap:clamp(16px,2.6vw,36px)}
+.tnav nav a{opacity:.62;transition:opacity .4s}.tnav nav a:hover{opacity:1;color:#ebe6dc}
+.tnav nav a::before{content:"\25CB";margin-right:6px;font-size:8px;vertical-align:1px;opacity:.6}
+.tbtn{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:2px;background:#c9a25a;color:#0b0b0a !important;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:gap .5s cubic-bezier(.22,1,.36,1)}
+.tbtn:hover{gap:12px}
+h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !important;letter-spacing:-.04em !important}
+.lband{background:#121211;color:#ebe6dc}
+.lband a{color:#ebe6dc}
+.lband .muted{color:#77736c}
+.lband .nextp:hover{color:#c9a25a}
+.tmail{color:#c9a25a !important}
+.tmail:hover{color:#ebe6dc !important}
+@media (max-width:640px){.tnav nav{display:none}.tnav{grid-template-columns:1fr auto}}
+
+.wrap{max-width:none !important}
+.plab{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#77736c;padding-bottom:14px;border-bottom:1px solid rgba(235,230,220,.11)}
+.plab a{color:#77736c}.plab a:hover{color:#c9a25a}
+.pt{margin:56px 0 0;font-size:clamp(2.2rem,3.8vw,3.44rem);line-height:1.05;color:#ebe6dc}
+.cband{background:#121211;color:#ebe6dc}
+.cband a{color:#ebe6dc}.cband a:hover{color:#c9a25a}
+.cband .muted{color:#77736c}
+.cband .code{background:#0b0b0a;border-color:rgba(235,230,220,.08) !important;color:#d9d4ca}
+.cband .code .cm{color:#6f6b64}
+.cband .code .no{color:#45433f}
+.cband .seg{border-color:rgba(235,230,220,.15)}
+.cband .seg button{color:#77736c}
+.cband .seg button:hover{color:#ebe6dc}
+.cband .seg[role=tablist] button[aria-pressed=true]{background:#ebe6dc;color:#0b0b0a}
+.cband .btn{border-color:rgba(235,230,220,.18);color:#ebe6dc}
+.cband .btn:hover{border-color:#c9a25a;color:#c9a25a}
+.cband .clab{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid rgba(235,230,220,.1)}
+.nextp:hover{color:#c9a25a !important}
+.fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
+.fb a{color:#77736c}.fb a:hover{color:#c9a25a}
+.intro{font-family:Manrope,sans-serif;font-weight:300}
+</style>
+
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; padding: 0 clamp(20px, 3.2vw, 48px); font-size: 13px; line-height: 1.6">
+
+<header class="tnav fade">
+<a href="index.html">Hrishikesh Raj</a>
+<nav aria-label="Primary"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+<a class="tbtn" href="index.html#contact">Get in touch <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</header>
+
+<section class="wrap" style="padding: 14vh 0 8vh">
+<div class="plab fade"><a href="index.html#work">&larr; All work</a><span>Phase vocoder</span></div>
+<h1 class="pt dsp"><span class="ln"><span>Time stretcher</span></span></h1>
+<p class="fade d1 intro" style="margin: 28px 0 0; max-width: 560px; font-size: 15px; line-height: 1.8; color: #8f8d86">This code stretches or compresses audio by a factor Q. Above 1 the audio gets longer, below 1 it gets shorter.</p>
+<div class="meta cap fade d1"><div><span class="muted">Type</span><span>DSP effect</span></div><div><span class="muted">Tools</span><span>MATLAB</span></div><div><span class="muted">Method</span><span>Phase vocoder</span></div><div><span class="muted">Year</span><span>2025</span></div></div>
+</section>
+
+<section class="wrap fade d2" aria-label="Listen" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<button class="play" type="button" aria-label="{{playLabel}}" onClick="{{togglePlay}}">{{playIcon}}</button>
+<div class="seg" role="group" aria-label="Signal">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.name}}</button>
+</sc-for>
+</div>
+<span class="muted" style="font-size: 11px; color: #55534e">Misty · Ella Fitzgerald</span>
+<span class="mono muted" style="margin-left: auto; font-size: 12px">{{timeLabel}}</span>
+</div>
+<div style="height: 1px; background: #1e1e1c; position: relative"><div style="position: absolute; left: 0; top: -1px; height: 3px; width: {{progress}}; background: #c9a25a"></div></div>
+<p class="mono muted" style="margin: -14px 0 0; font-size: 11px">Compressed: Q = 0.75 · Stretched: Q = 1.25 · 40 ms Hann frames, 75% overlap</p>
+<audio ref="{{setA0}}" src="assets/c8124cf8d55961028ed718bedf06eb06.mp4" preload="auto" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA1}}" src="assets/c0a13827c9f4ba1cad20ec082e340737.mp4" preload="auto" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA2}}" src="assets/cbdfdf42ab401368f76161979628cb63.mp4" preload="auto" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+</section>
+
+<section class="cband" style="margin: 120px calc(-1 * clamp(20px, 3.2vw, 48px)) 0; padding: clamp(56px, 7vw, 96px) clamp(20px, 3.2vw, 48px)">
+<div class="clab">
+<span class="muted" style="margin-right: 8px">Code · phase vocoder</span>
+<button class="btn" type="button" style="margin-left: auto; background: none; font: inherit; font-size: 12.5px" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+<div class="code" aria-label="Phase vocoder, MATLAB">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="20"><div class="cl"><span class="no">{{l.n}}</span><span class="tx">{{l.c}}<span class="cm">{{l.m}}</span></span></div></sc-for>
+</div>
+<p class="muted" style="margin: 10px 0 0; font-size: 12px">{{lineCount}} lines · MATLAB</p>
+</section>
+
+<footer style="padding: 120px 0 22px; text-align: center">
+<a class="nextp" href="Delay.html" style="display: inline-flex; flex-direction: column; align-items: center; gap: 16px"><span class="cap muted">Delay effects</span><span class="dsp" style="font-size: clamp(40px, 6vw, 84px); line-height: 1">Next project</span></a>
+<div class="fb"><a href="index.html">&larr; Home</a><a href="mailto:hrishikeshnraj16@gmail.com">hrishikeshnraj16@gmail.com</a></div>
+</footer>
+
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 0, playing: false, t: 0, dur: [31, 23.3, 38.8], file: 0, copied: false };
+    this.a = [];
+    this.pcm = [];
+    this.setA0 = (el) => { if (el) this.a[0] = el; };
+    this.setA1 = (el) => { if (el) this.a[1] = el; };
+    this.setA2 = (el) => { if (el) this.a[2] = el; };
+    this.FILES = [{"name": "PV.m", "desc": "Phase vocoder", "src": "%-------------------------------------------------------------------------\n% Phase Vocoder Time Stretcher\n%\n% This script implements a phase-vocoder time-stretching algorithm for time\n% stretching\n%\n% Suggested parameter choices for this audio:\n%\n%   Frame length: N = 40 ms\n%   Overlap: O = 0.75 (so HA ≈ N/4)\n% These values give stable results for both Q = 0.75 (compression)\n% and Q = 1.25 (expansion).\n%\n% Hrishikesh N. Raj, 20/11/2025\n%------------------------------------------------------------------------- \n\n\n% Clearing variables and workspace\n\nclose all;\nclear;\nclc;\n\n% Setting the parameters\n\nFrameLength = 0.04;    % frame length in seconds\nO           = 0.75;    % Overlap factor \nQ           = 10;    % Time-stretch factor \n\n\n% To read the Audio file and store it in the vector x. \naudio = 'Misty - Ella Fitzgerald vocals only.wav';     \n[x, Fs] = audioread(audio);\n% Fs contains the sample rate of the audio. \n\n\nif size(x,2) == 2\n    x = (x(:,1) + x(:,2)) / 2;\nend\n\nL = length(x);                % Length of the mono input signal\n\n\n% Window length and hop sizes \n\nN  = round(FrameLength * Fs);    % Window length in samples\nHA = round(N * (1 - O));         % Analysis hop size \nHS = round(Q * HA);              % Synthesis hop size \n\n\n% generating Hann window (periodic Hann)\n\nn   = (0:N-1)';\nwin = 0.5 * (1 - cos(2 * pi * n / N));   % Hann window of length N\n\n\n% FFT length and bin number\n\n\n% We want NFFT to be the smallest power of 2 >= N.\n%  2^z >= N, then set NFFT = 2^z.\n\n\nz    = ceil(log2(N));          % Exponent of next power of two\nNFFT = 2^z;                    % FFT length\nK    = NFFT/2 + 1;             % real-signal FFT is Hermitian symmetric, so only first half is unique\n\n\n% Initialising Phase vectors\n\nphi_m   = zeros(K,1);   % phi_m[k]  previous analysis phase\nphi_m1  = zeros(K,1);   % phi_(m+1)[k] current analysis phase\n\ntheta_m  = zeros(K,1);  % theta_m[k]   previous synthesis phase\ntheta_m1 = zeros(K,1);  % theta_(m+1)[k] current synthesis phase\n\n\n% Normalised radian frequencies \n\nBinIndex  = (0:K-1)';             % Bin indices (column vector)\nomegak = 2*pi*BinIndex / NFFT;    % wk = 2πk/NFFT\n\n\n% Zero-padding input and determining number of frames\n\nxFrontPad = [zeros(N,1); x];\nFrontPad  = N + L;             % Length after front padding\n\n\n% Number of analysis frames NF \n\nNF = ceil(L/HA) + 1;\n\n\n% Total length required to accommodate all frames with hop HA\n\nLenReqPad = N + (NF-1)*HA;\nEndPad    = LenReqPad - FrontPad;\n\n\n% Final padded signal \n\nxpad = [xFrontPad; zeros(EndPad,1)];\n\n\n% Output length\n\nyLength = (NF-1)*HS + N;\ny = zeros(yLength,1);    % Initialise output signal\n\n\nfor m = 0:(NF-1)\n    \n    % Extract analysis frame\n    \n    AnalysisFrameStart = m * HA + 1;\n    AnalysisFrameStop  = AnalysisFrameStart + N - 1;\n    \n    frame = xpad(AnalysisFrameStart:AnalysisFrameStop);\n    \n    % Apply Hann window \n    frame = frame .* win;\n   \n\n    % FFT (NFFT) and keep unique bin\n  \n    Xfft = fft(frame, NFFT);      % fft and also BUILT-IN padding\n\n    % fft() automatically pads with zeros at the end if NFFT > N.\n\n    \n    % keep only NFFT/2 + 1 unique bins (Hermitian symmetric)\n    X = Xfft(1:K);\n    \n    % Separating X into magnitude and phase:\n    Xmag = abs(X);                 % Magnitude of X\n    Xang = angle(X);               % Phase of X\n\n   \n    % Instantaneous frequency estimation    \n    % θm+1[k] = θm[k] + Ωˆm+1[k]*HS \n\n    phi_m1 = Xang;\n    deltaPhi = phi_m1 - phi_m - omegak*HA;\n    deltaPhi = ppa(deltaPhi);        \n    omegaInst = omegak + deltaPhi/HA; % instantaneous omega\n    \n    \n   \n    %Synthesis phase update [θ_{m+1}[k] = θ_m[k] + ω̂_k * HS]\n    \n    theta_m1 = theta_m + omegaInst * HS;\n   \n\n\n%Building modified DFT frame Y with Hermitian symmetry\n% initialising y with zeros\n    \nY = zeros(NFFT,1);\n    \n\n% Filling the  first K bins using analysis magnitudes and modified phases.\n\nY(1:K) = Xmag .* exp(1j * theta_m1);\n\n\n% For a real time-domain signal, the remaining NFFT-K bins must be\n% the complex conjugate mirror of bins 2..K-1. This enforces\n% Hermitian symmetry so that ifft(Y) is real.\n% Y(2), Y(3), ..., Y(K-1) -> first half\n% (K-1)), ..., conj(Y(3)), conj(Y(2)) -> second half\n%  Also, bin 1 is the DC bin (0 Hz) \n% and for real signals the DC bin is already purely real,\n\n    \nif K > 2\n    Y(K+1:NFFT) = conj(flipud(Y(2:K-1))); %conjugate mirror of bins 2..K-1\nend\n    \n    \n\n    % Inverse FFT to get synthesis frame\n \n    yFrameFull = ifft(Y);                 % IFFT of modified DFT frame Y\n    yFrame     = real(yFrameFull(1:N));   % Keep only first N samples\n                                          % N is the window lenr\n\n    % Applying window \n\n    yFrame = yFrame .* win;\n    \n  \n    % Overlap add synthesis\n   \n    SynFrStart = m * HS + 1;\n    SynFrStop  = SynFrStart + N - 1;\n    \n    y(SynFrStart:SynFrStop) = y(SynFrStart:SynFrStop) + yFrame;\n    \n    \n    % storing previous value so that it can be used in next iteration\n   \n    phi_m   = phi_m1;\n    theta_m = theta_m1;\n\nend\n\n\n% Listen to output \n\n% sound(y, Fs);  %Uncomment to listen to the audio\n\n% From playback, the quality is quite high compared to the basic time\n% stretcher. \n\n\n% Spectrograms of input and output vectors\n\n% Input spectrogram\n\nmyspec(x, Fs, N, O);\ntitle('Input Spectrogram');\n\n\n% Output spectrogram \n\nmyspec(y, Fs, N, O);\ntitle('Output Spectrogram');\n\n\n% phase angle function ppa()\n\nfunction wrappedPhase = ppa(phi)\n    wrappedPhase = phi - 2*pi * round(phi/(2*pi));   % removes whole 2 pi turns so angle lies in [-pi, pi)  \nend\n\n% each operation is applied element-by-element to every entry of phi.\n% so there is no need for for loops . This function is compatible with vectors too."}];
+    this.urls = ['assets/c8124cf8d55961028ed718bedf06eb06.mp4', 'assets/c0a13827c9f4ba1cad20ec082e340737.mp4', 'assets/cbdfdf42ab401368f76161979628cb63.mp4'];
+  }
+  componentWillUnmount() { this.a.forEach((el) => { try { el.pause(); } catch (e) {} }); }
+  pick(i) {
+    const { mode, playing } = this.state;
+    if (i === mode) return;
+    const from = this.a[mode], to = this.a[i];
+    const frac = from && from.duration ? from.currentTime / from.duration : 0;
+    if (from) from.pause();
+    if (to) { try { to.currentTime = frac * (to.duration || 0); } catch (e) {} if (playing) to.play().catch(() => this.setState({ playing: false })); }
+    this.setState({ mode: i });
+  }
+  renderVals() {
+    const FILES = this.FILES;
+    const cur = FILES[this.state.file] || FILES[0];
+    const split = (ln) => { let q = false; for (let i = 0; i < ln.length; i++) { const ch = ln[i]; if (ch === "'") { const prev = ln[i - 1]; if (q || !(prev && /[\w\])}.']/.test(prev))) q = !q; } else if (ch === '%' && !q) return [ln.slice(0, i), ln.slice(i)]; } return [ln, '']; };
+    const lines = cur.src.split('\n').map((ln, i) => { const [c, m] = split(ln); return { n: i + 1, c, m }; });
+    const st = this.state, names = ['Original', 'Compressed', 'Stretched'];
+    const fmt = (s) => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+    const d = st.dur[st.mode] || 1;
+    return {
+      files: FILES.map((f, i) => ({ name: f.desc, on: this.state.file === i ? 'true' : 'false', pick: () => this.setState({ file: i, copied: false }) })),
+      lines, fileName: cur.desc, lineCount: lines.length,
+      copyLabel: this.state.copied ? 'Copied' : 'Copy',
+      copy: () => { try { navigator.clipboard.writeText(cur.src).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} },
+      modes: names.map((name, i) => ({ name, on: st.mode === i ? 'true' : 'false', pick: () => this.pick(i) })),
+      playIcon: st.playing ? 'II' : '▶', playLabel: st.playing ? 'Pause' : 'Play',
+      timeLabel: fmt(st.t) + ' / ' + fmt(d), progress: Math.min(100, st.t / d * 100).toFixed(2) + '%',
+      setA0: this.setA0, setA1: this.setA1, setA2: this.setA2,
+      meta: (e) => { const i = this.a.indexOf(e.currentTarget); if (i < 0) return; const dur = this.state.dur.slice(); dur[i] = e.currentTarget.duration; this.setState({ dur }); },
+      tick: (e) => { if (e.currentTarget === this.a[this.state.mode]) this.setState({ t: e.currentTarget.currentTime }); },
+      ended: (e) => { if (e.currentTarget === this.a[this.state.mode]) this.setState({ playing: false, t: 0 }); },
+      togglePlay: () => {
+        const el = this.a[st.mode]; if (!el) return;
+        if (st.playing) { el.pause(); this.setState({ playing: false }); }
+        else el.play().then(() => this.setState({ playing: true })).catch(() => this.setState({ playing: false }));
+      }
+    };
+  }
+}
+
+DC.mount(Component);
+</script>
+</body>
+</html>

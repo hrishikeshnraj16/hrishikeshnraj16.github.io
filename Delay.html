@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay effects — Hrishikesh Raj</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&amp;family=DM+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#0b0b0a;color:#ebe6dc;font-family:Manrope,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:#ebe6dc;text-decoration:none;transition:color .4s ease}
+a:hover{color:#c9a25a}
+::selection{background:#ebe6dc;color:#0b0b0a}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.muted{color:#77736c}
+.wrap{max-width:1230px;margin:0 auto}
+.navl{color:#8a8780;padding:10px 0}.navl:hover{color:#c9a25a}
+.fade{opacity:0;animation:fade 1.4s ease forwards}.d1{animation-delay:.35s}.d2{animation-delay:.6s}
+@keyframes fade{to{opacity:1}}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:inline-block;transform:translateY(110%);animation:up 1.3s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes up{to{transform:none}}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #2a2a27;border-radius:22px;padding:3px}
+.seg button{background:none;border:0;color:#77736c;font:inherit;font-size:12.5px;padding:8px 16px;min-height:38px;border-radius:19px;cursor:pointer;transition:color .3s ease,background .3s ease}
+.seg button:hover{color:#c9c7c0}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:#c9a25a;color:#121110 !important;transform:scale(1.07);font-weight:500;box-shadow:0 6px 18px -8px rgba(201,162,90,.7)}.seg button{transition:color .3s ease,background .3s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.play{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid #3a3936;background:none;color:#ebe6dc;cursor:pointer;font:inherit;font-size:13px;transition:border-color .3s ease}
+.play:hover:not(:disabled){border-color:#ebe6dc}
+.play:disabled{opacity:.35;cursor:default}
+.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border:1px solid #2a2a27;border-radius:19px;color:#c9c7c0;cursor:pointer;font-size:12.5px;transition:border-color .3s ease}
+.btn:hover{border-color:#8a8780}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=range]{width:100%;accent-color:#c9a25a;height:28px}
+input[type=range]:disabled{opacity:.3}
+select{background:#121211;color:#ebe6dc;border:1px solid #2a2a27;border-radius:19px;font:inherit;font-size:12.5px;padding:0 14px;min-height:38px}
+select:disabled{opacity:.3}
+.lab{display:block;color:#4f4d48;margin-bottom:8px;font-size:12px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.sgrid{display:grid;grid-template-columns:44px minmax(0,1fr);row-gap:6px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;padding-right:8px;text-align:right}
+.xax{display:flex;justify-content:space-between;font-size:10.5px}
+.srow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #1a1a18;color:#c9c7c0}
+.code{max-height:560px;overflow:auto;background:#101010;border:1px solid #1a1a18;padding:14px 0;font:11.5px/1.75 "DM Mono",ui-monospace,monospace;color:#c9c7c0}
+.cl{display:grid;grid-template-columns:52px minmax(0,1fr);white-space:pre}
+.cl .no{color:#3d3c38;text-align:right;padding-right:18px;user-select:none}
+.cl .tx{padding-right:20px}
+.cl .cm{color:#77736c}
+.pgrid{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:8px}
+.pcell{display:flex;flex-direction:column;gap:2px;min-width:140px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+details summary{cursor:pointer;list-style:none;color:#8a8780;padding:8px 0}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:#ebe6dc}
+pre{margin:10px 0 0;overflow-x:auto;background:#121211;padding:20px 22px;font:11.5px/1.75 'DM Mono',ui-monospace,monospace;color:#a9a69f}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,.btn:focus-within{outline:1px solid #ebe6dc;outline-offset:3px}
+.hrow{display:grid;grid-template-columns:120px 220px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid #1a1a18;align-items:baseline}
+@media (max-width:760px){.hrow{grid-template-columns:48px minmax(0,1fr)}.hrow>p{grid-column:2}}
+.prow{display:grid;grid-template-columns:120px 160px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid #1a1a18;align-items:baseline}
+.steps .prow{grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr)}
+@media (max-width:760px){.prow,.steps .prow{grid-template-columns:72px minmax(0,1fr)}.prow>:nth-child(3){grid-column:2}}
+@media (max-width:760px){.ctrl,.specs,.notes{grid-template-columns:minmax(0,1fr)}.spec{height:170px}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;opacity:1;transform:none !important}}
+.cap{font-size:11px;font-weight:400}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:18px;border-top:1px solid #1e1e1c}
+.meta div{display:flex;flex-direction:column;gap:4px}
+.nextp{color:#ebe6dc;transition:color .6s ease}.nextp:hover{color:#4a4945}
+@media (max-width:640px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hnav{grid-template-columns:minmax(0,1fr) auto !important}.hnav .yr{display:none}}
+.play{border-color:#c9a25a !important;color:#c9a25a !important;transition:background .3s ease,color .3s ease}
+.play:hover{background:#c9a25a !important;color:#0b0b0a !important}
+.seg[aria-label=Effect] button[aria-pressed=true],.seg[aria-label=Signal] button[aria-pressed=true]{background:#c9a25a;color:#121110}
+.seg[role=tablist] button[aria-pressed=true]{background:#ebe6dc;color:#0b0b0a}
+.code{border-color:#232220 !important}
+.code .cm{color:#77736c}
+.code .no{color:#3d3c38}
+
+.tnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:56px;font-size:11px}
+.tnav nav{display:flex;gap:clamp(16px,2.6vw,36px)}
+.tnav nav a{opacity:.62;transition:opacity .4s}.tnav nav a:hover{opacity:1;color:#ebe6dc}
+.tnav nav a::before{content:"\25CB";margin-right:6px;font-size:8px;vertical-align:1px;opacity:.6}
+.tbtn{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:2px;background:#c9a25a;color:#0b0b0a !important;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:gap .5s cubic-bezier(.22,1,.36,1)}
+.tbtn:hover{gap:12px}
+h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !important;letter-spacing:-.04em !important}
+.lband{background:#121211;color:#ebe6dc}
+.lband a{color:#ebe6dc}
+.lband .muted{color:#77736c}
+.lband .nextp:hover{color:#c9a25a}
+.tmail{color:#c9a25a !important}
+.tmail:hover{color:#ebe6dc !important}
+@media (max-width:640px){.tnav nav{display:none}.tnav{grid-template-columns:1fr auto}}
+
+.wrap{max-width:none !important}
+.plab{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#77736c;padding-bottom:14px;border-bottom:1px solid rgba(235,230,220,.11)}
+.plab a{color:#77736c}.plab a:hover{color:#c9a25a}
+.pt{margin:56px 0 0;font-size:clamp(2.2rem,3.8vw,3.44rem);line-height:1.05;color:#ebe6dc}
+.cband{background:#121211;color:#ebe6dc}
+.cband a{color:#ebe6dc}.cband a:hover{color:#c9a25a}
+.cband .muted{color:#77736c}
+.cband .code{background:#0b0b0a;border-color:rgba(235,230,220,.08) !important;color:#d9d4ca}
+.cband .code .cm{color:#6f6b64}
+.cband .code .no{color:#45433f}
+.cband .seg{border-color:rgba(235,230,220,.15)}
+.cband .seg button{color:#77736c}
+.cband .seg button:hover{color:#ebe6dc}
+.cband .seg[role=tablist] button[aria-pressed=true]{background:#ebe6dc;color:#0b0b0a}
+.cband .btn{border-color:rgba(235,230,220,.18);color:#ebe6dc}
+.cband .btn:hover{border-color:#c9a25a;color:#c9a25a}
+.cband .clab{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid rgba(235,230,220,.1)}
+.nextp:hover{color:#c9a25a !important}
+.fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
+.fb a{color:#77736c}.fb a:hover{color:#c9a25a}
+.intro{font-family:Manrope,sans-serif;font-weight:300}
+</style>
+
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; padding: 0 clamp(20px, 3.2vw, 48px); font-size: 13px; line-height: 1.6">
+
+<header class="tnav fade">
+<a href="index.html">Hrishikesh Raj</a>
+<nav aria-label="Primary"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+<a class="tbtn" href="index.html#contact">Get in touch <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</header>
+
+<section class="wrap" style="padding: 14vh 0 8vh">
+<div class="plab fade"><a href="index.html#work">&larr; All work</a><span>Comb &middot; Flanger &middot; Chorus</span></div>
+<h1 class="pt dsp"><span class="ln"><span>Delay effects</span></span></h1>
+<p class="fade d1 intro" style="margin: 28px 0 0; max-width: 560px; font-size: 15px; line-height: 1.8; color: #8f8d86">This code mixes the audio with a delayed copy of itself. A fixed delay gives a comb filter; letting the delay drift slowly gives a flanger or a chorus.</p>
+<div class="meta cap fade d1"><div><span class="muted">Type</span><span>DSP effects</span></div><div><span class="muted">Tools</span><span>MATLAB</span></div><div><span class="muted">Effects</span><span>Comb · Flanger · Chorus</span></div><div><span class="muted">Year</span><span>2025</span></div></div>
+</section>
+
+<section class="wrap fade d2" aria-label="Listen" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<button class="play" type="button" aria-label="{{playLabel}}" onClick="{{togglePlay}}">{{playIcon}}</button>
+<div class="seg" role="group" aria-label="Effect">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.name}}</button>
+</sc-for>
+</div>
+<span class="muted" style="font-size: 11px; color: #55534e">Slow Dancing in a Burning Room · John Mayer</span>
+<span class="mono muted" style="margin-left: auto; font-size: 12px">{{timeLabel}}</span>
+</div>
+<div style="height: 1px; background: #1e1e1c; position: relative"><div style="position: absolute; left: 0; top: -1px; height: 3px; width: {{progress}}; background: #c9a25a"></div></div>
+<div style="margin-top: -10px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; max-width: 620px; font-size: 14px; color: #c9c7c0">{{descLine}}</p><p class="muted" style="margin: 0; max-width: 620px; font-size: 13px">{{howLine}}</p><div class="pgrid">
+<sc-for list="{{pset}}" as="p" hint-placeholder-count="3"><div class="pcell"><span class="mono" style="color: #ebe6dc; font-size: 12px">{{p.v}}</span><span class="muted" style="font-size: 12px">{{p.d}}</span></div></sc-for>
+</div></div>
+<audio ref="{{setA0}}" src="assets/5aca72baf597ad16031803583a25a012.mp4" preload="metadata" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA1}}" src="assets/2804d84bb6dea12c65069c8a3013300a.mp4" preload="metadata" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA2}}" src="assets/c20e86d7811dba9169f4f787d5ba8442.mp4" preload="metadata" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA3}}" src="assets/3041df427f638954ead3a808960d469b.mp4" preload="metadata" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA4}}" src="assets/af5ea20f7206b04674d61ea9fcc8fb0b.mp4" preload="metadata" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+<audio ref="{{setA5}}" src="assets/50c5c131b2554afdb5c33adec1682fe3.mp4" preload="metadata" onLoadedMetadata="{{meta}}" onTimeUpdate="{{tick}}" onEnded="{{ended}}"></audio>
+</section>
+
+<section class="cband" style="margin: 120px calc(-1 * clamp(20px, 3.2vw, 48px)) 0; padding: clamp(56px, 7vw, 96px) clamp(20px, 3.2vw, 48px)">
+<div class="clab">
+<span class="muted" style="margin-right: 8px">Code</span>
+<div class="seg" role="tablist" aria-label="MATLAB files">
+<sc-for list="{{files}}" as="f" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{f.on}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.name}}</button>
+</sc-for>
+</div>
+<button class="btn" type="button" style="margin-left: auto; background: none; font: inherit; font-size: 12.5px" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+<div class="code" role="tabpanel" aria-label="{{fileName}}">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="20"><div class="cl"><span class="no">{{l.n}}</span><span class="tx">{{l.c}}<span class="cm">{{l.m}}</span></span></div></sc-for>
+</div>
+<p class="muted" style="margin: 10px 0 0; font-size: 12px">{{lineCount}} lines · MATLAB</p>
+</section>
+
+<footer style="padding: 120px 0 22px; text-align: center">
+<a class="nextp" href="RoomAcoustics.html" style="display: inline-flex; flex-direction: column; align-items: center; gap: 16px"><span class="cap muted">Acoustic analysis</span><span class="dsp" style="font-size: clamp(40px, 6vw, 84px); line-height: 1">Next project</span></a>
+<div class="fb"><a href="index.html">&larr; Home</a><a href="mailto:hrishikeshnraj16@gmail.com">hrishikeshnraj16@gmail.com</a></div>
+</footer>
+
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 0, playing: false, t: 0, dur: 22.3, file: 0, copied: false };
+    this.a = [];
+    for (let i = 0; i < 6; i++) this['setA' + i] = (el) => { if (el) this.a[i] = el; };
+    this.FILES = [{"name": "combFiltering.m", "desc": "Comb filter", "src": "%-------------------------------------------------------------------------\n% Comb Filtering\n%\n% This script implements feedforward and feedback comb filtering for the \n% the inputted audio file. \n%\n% Setting the parameters\n% delay = 0.03;    % delay (seconds) - 30 ms gives me a clear comb effect on sustained guitar\n% g     = 0.5;     % comb gain - moderate strength (audible but not too extreme)\n%\n%\n% Hrishikesh N Raj, 30/11/2025\n%------------------------------------------------------------------------- \n\n\n% Clearing variables and workspace\n\nclose all;\nclear;\nclc;\n\n\n% Setting the parameters\ndelay = 0.03;                % delay (seconds)\ng     = 0.5;                 % comb gain\n\naudio = 'Slow Dancing In The Burning Room - John Mayer Isolated Guitar.wav';\n\n% used this audio because the clean, sustained guitar notes make the comb\n% filter effect easy to hear.\n\n\n% To read audio file\n[x, Fs] = audioread(audio); \n\n% If stereo, convert to mono by averaging the two channels\nif size(x,2) == 2\n    x = (x(:,1) + x(:,2)) / 2;\nend\n\nL = length(x);                % Length of the mono input signal\n\n\n% Delay in samples and buffer initialisation\nM = round(delay * Fs);                    % integer delay in samples (rounded to nearest integer)\n\n\n% Pre-allocating output vectors \ny_ff = zeros(L,1);            % output of feedforward comb filter\ny_fb = zeros(L,1);            % output of feedback comb filter\n\n\n% Pre-allocating delay-line buffers with M zeros\ndlinebuf_ff = zeros(M,1);     % delay-line buffer for feedforward comb\ndlinebuf_fb = zeros(M,1);     % delay-line buffer for feedback comb\n\n\n% Feedforward comb filter\n% Equation:\n% y_ff[n] = x[n] + g * x[n - M]\n\n\nfor n = 1:L\n    \n    Inputsample = x(n);          \n    \n    DelayedSample_ff = dlinebuf_ff(M);           % dlinebuf_ff(M) holds x[n - M] at each iteration\n    \n    y_ff(n) = Inputsample + g * DelayedSample_ff;\n    \n    dlinebuf_ff(M) = Inputsample;              \n    dlinebuf_ff    = circshift(dlinebuf_ff, 1);  \n    \nend\n\n\n% Feedback comb filter\n% Equation:\n% y_fb[n] = x[n] + g * y_fb[n - M]\n\n\nfor n = 1:L\n    \n    Inputsample = x(n);         \n\n    DelayedSample_fb = dlinebuf_fb(M);         % dlinebuf_fb(M) holds y_fb[n - M]\n    \n    y_fb(n) = Inputsample + g * DelayedSample_fb;\n    \n    dlinebuf_fb(M) = y_fb(n);                     \n    dlinebuf_fb    = circshift(dlinebuf_fb, 1);   \n    \nend\n\n\n% Listen to the outputs\n\n sound(y_ff, Fs);   % Uncomment to listen to feedforward comb output\n% sound(y_fb, Fs);   % Uncomment to listen to feedback comb output\n\n\n% Listen to the input \n% sound(x,Fs);   % To compare with the original\n\n% From listening, I could feel that feedforward comb has a slightly brighter / hollow tone\n% wheareas feedback comb has a bit more resonant and metallic tone. "}, {"name": "flanger.m", "desc": "Flanger", "src": "%-------------------------------------------------------------------------\n% Flanger Effect\n%\n% TThis script will perform a flanger effect, based on feedforward time-varying comb filtering of a\n% mono input signal.\n%\n% Recommended values for the parameters \n%\n% DelayTime = 0.005   % 5 ms gives me a clear flanger depth\n% f0        = 0.8     \n% g         = 0.8     % flanger gain - strong but not too extreme\n% a         = 1       % set to 1\n%\n% Hrishikesh N Raj, 01/12/2025\n%------------------------------------------------------------------------- \n\n\n% Clearing variables and workspace\n\nclose all;\nclear;\nclc;\n\n\n% Setting the parameters\nDelayTime = 0.005;       % delay line time (seconds)\nf0        = 0.8;         % LFO frequency (Hz)\ng         = 0.8;         % flanger gain\na         = 1;           % modulation depth\n\n\naudio = 'Slow Dancing In The Burning Room - John Mayer Isolated Guitar.wav';\n\n% used this audio because the song's slow, sustained guitar playing reveals\n% the delay and flanger effect clearly. \n\n\n% To read audio file and convert it to mono.\n\n[x, Fs] = audioread(audio);   % x contains audio and Fs is the sample rate\n\n\n% If stereo, convert to mono by averaging the two channels\nif size(x,2) == 2\n    x = (x(:,1) + x(:,2)) / 2;\nend\n\nL = length(x);                % Length of the mono input signal\n\n\n% delay line used for the flanger effect\n%\n%   y[n] = x[n] + g * x[n - M[n]]\n%\n% delay M[n]:\n%\n%   M[n] = M0 * (1 + a * sin(2*pi*f0 * n / Fs))\n%\n% M[n] is bounded by a maximum value Mmax\n%\n%   1 <= M[n] <= Mmax\n%\n% We choose M0 to be half of the maximum delay, so it is the average delay.\n\n\n% Maximum delay and central delay M0 in samples\n\nMmax = round(DelayTime * Fs);   % maximum delay (samples)\nM0   = Mmax / 2;                % centre value of modulation (samples)\n\n\n% Pre-computing M[n] \n\nM = zeros(L,1);                 % pre-allocating with zeros         \n\nfor n = 1:L\n    M(n) = M0 * (1 + a * sin(2 * pi * f0 * n / Fs));   \nend\n\nM = round(M);                   % rounding to get integer delay values\n\n\n% Limit M to the valid range [1, Mmax]\nfor n = 1:L\n    if M(n) < 1\n        M(n) = 1;\n    elseif M(n) > Mmax\n        M(n) = Mmax;\n    end\nend\n\n\n% Pre-allocating output \n\ny = zeros(L,1);                 % output signal\n\n\n% Pre-allocating delay-line buffer (similar idea to comb filter code)\n\ndlinebuf = zeros(Mmax,1);       % delay-line buffer for flanger\ndelayLineSize = Mmax;           % size of the delay line \n\n\n% y[n] = x[n] + g * x[n - M[n]]\nfor n = 1:L\n    \n    Inputsample = x(n);            \n    \n    % Current delay M[n] \n    CurrentDelay = M(n);            % delay length for this sample\n    \n    % Read delayed sample from delay-line buffer\n    DelayedSample = dlinebuf(CurrentDelay);  \n    \n    % Flanger equation\n    y(n) = Inputsample + g * DelayedSample;    \n    \n    % write current input sample at the end of the buffer\n    dlinebuf(delayLineSize) = Inputsample;              \n    \n    % shift buffer so that newer samples move toward index 1\n    dlinebuf = circshift(dlinebuf, 1);  \n    \nend\n\n\n% Listen to the input and output\n\n% sound(x, Fs);   % Uncomment to listen to the original clean guitar \n% sound(y, Fs);   % Uncomment to listen to the flanged signal \n\n% From listening, I could feel that the flanger making the guitar sound more \"whooshy\"\n% and adds some texture. "}, {"name": "chorus.m", "desc": "Chorus", "src": "%-------------------------------------------------------------------------\n% Chorus Effect\n%\n% This script implements a chorus effect using multiple feedforward\n% comb filters applied to a mono input signal.\n%\n% Recommended values for parameters for this guitar track:\n% delay1      = 0.020  % 20 ms average delay for first voice\n% swingtime1  = 0.005  % 5 ms swing around this delay\n% f1          = 0.5    % LFO for first voice\n% g1          = 0.6    % moderate strength\n% \n% delay2      = 0.030  % 30 ms average delay for second voice\n% swingtime2  = 0.007  % 7 ms swing around this delay\n% f2          = 0.7    % slightly faster LFO for second voice\n% g2          = 0.6    % moderate strength\n%\n% These values give a clear but not too extreme chorus on the guitar.\n%\n% Hrishikesh N Raj, 01/12/2025\n%------------------------------------------------------------------------- \n\n\n% Clearing variables and workspace\n\nclose all;\nclear;\nclc;\n\n\n% Flanger feedforward form\n%  y[n] = x[n] + g * x[n - M[n]]\n%\n% with a time-varying delay:\n%  M[n] = M0 * (1 + a * sin(2π * f * n / Fs))\n%\n% Expanding:\n%  M[n] = M0 + M0 * a * sin(2π * f * n / Fs)\n%\n% If we define,\n%  P0 = M0         % centre value of modulation \n%  D  = M0 * a     % swing range \n%\n% then,\n%  M[n] = P0 + D * sin(2π * f * n / Fs)\n%\n% Chorus uses the same idea but with two LFOs and their own P0s and Ds\n%\n% For LFO1,\n% M1[n] = P01 + D1 * sin(2π * f1 * n / Fs)\n%\n% For LFO2,\n% M2[n] = P02 + D2 * sin(2π * f2 * n / Fs)\n\n\n% Setting the parameters (time in seconds, frequency in Hz)\n\ndelay1      = 0.020;        % delay line time for LFO1 (sec)\nswingtime1 = 0.005;         % swing range time for LFO1 (sec)\nf1              = 0.5;      % LFO frequency for LFO1 (Hz)\ng1              = 0.6;      % effect strength for LFO1\n\ndelay2      = 0.030;        % delay line time for LFO2 (sec)\nswingtime2 = 0.007;         % swing range time for LFO2 (sec)\nf2              = 0.7;      % LFO frequency for LFO2 (Hz)\ng2              = 0.6;      % effect strength for LFO2\n\n\naudio = 'Slow Dancing In The Burning Room - John Mayer Isolated Guitar.wav';\n\n% used this audio because the slow, sustained guitar playing makes the\n% chorus effect easy to hear.\n\n\n% To read audio file and convert it to mono.\n\n[x, Fs] = audioread(audio);   % x contains audio and Fs is the sample rate\n\n\n% If stereo, convert to mono by averaging the two channels\nif size(x,2) == 2\n    x = (x(:,1) + x(:,2)) / 2;\nend\n\nL = length(x);                % Length of the mono input signal\n\n\n% Chorus model (two time-varying delays):\n%\n%   y[n] = x[n] + g1 * x[n - M1[n]] + g2 * x[n - M2[n]]\n%\n% where\n%\n%   M1[n] = P01 + D1 * sin(2*pi*f1 * n / Fs)\n%   M2[n] = P02 + D2 * sin(2*pi*f2 * n / Fs)\n%\n% P01, P02 are the average delays in samples (effect depths)\n% D1, D2 are the swing ranges in samples.\n\n\n% Convert depths and swing ranges from seconds to samples\n\nP01 = delay1      * Fs;   % effect depth for LFO 1 \nD1  = swingtime1 * Fs;    % swing range for LFO 1\n\nP02 = delay2      * Fs;   % effect depth for LFO 2\nD2  = swingtime2 * Fs;    % swing range for LFO 2 \n\n% M1[n] = P01 + D1 * sin(2π*f1*n / Fs)\n% sin(2π*f1*n / Fs) ranges between -1 and +1.\n% Therefore,\n% Min (M1) = P01 + D1*(-1) = P01 - D1\n% Max (M1) = P01 + D1*(+1) = P01 + D1\n% So the maximum possible delay is P01 + |D1| (same logic for M2)\n\nMaxDelay1 = P01 + abs(D1);    % maximum delay for voice 1\nMaxDelay2 = P02 + abs(D2);    % maximum delay for voice 2\n\ndelayLineSize = ceil(max(MaxDelay1, MaxDelay2));   % size of delay line \n\n\n% Pre-computing M1[n] and M2[n]\n\nM1 = zeros(L,1);              % delay profile for first voice\nM2 = zeros(L,1);              % delay profile for second voice\n\nfor n = 1:L\n    M1(n) = P01 + D1 * sin(2 * pi * f1 * n / Fs);   % M1[n]\n    M2(n) = P02 + D2 * sin(2 * pi * f2 * n / Fs);   % M2[n]\nend\n\nM1 = round(M1);               % integer delay values for M1\nM2 = round(M2);               % integer delay values for M2\n\n\n% Limit M1 and M2 to the valid range [1, delayLineSize]\n\nfor n = 1:L\n    if M1(n) < 1\n        M1(n) = 1;\n    elseif M1(n) > delayLineSize\n        M1(n) = delayLineSize;\n    end\n    \n    if M2(n) < 1\n        M2(n) = 1;\n    elseif M2(n) > delayLineSize\n        M2(n) = delayLineSize;\n    end\nend\n\n\n% Pre-allocating output vector zeros\n\ny = zeros(L,1);               \n\n\n% Pre-allocating a single delay-line buffer\n\ndlinebuf = zeros(delayLineSize,1);   % delay-line buffer used by both voices\n\n\n% Chorus eqn:\n% y[n] = x[n] + g1 * x[n - M1[n]] + g2 * x[n - M2[n]]\n\n\nfor n = 1:L\n    \n    Inputsample = x(n);       % x[n]\n    \n    % Current delays M1[n] and M2[n] in samples\n    Delay1 = M1(n);\n    Delay2 = M2(n);\n    \n    % Read delayed samples from delay-line buffer\n    DelayedSample1 = dlinebuf(Delay1);   % x[n - M1[n]]    % dlinebuf(k) holds approximately x[n - k] at iteration n\n    DelayedSample2 = dlinebuf(Delay2);   % x[n - M2[n]]\n    \n    % Chorus equation\n    y(n) = Inputsample + g1 * DelayedSample1 + g2 * DelayedSample2;    \n    \n   \n    % write current input sample at the end of the buffer\n    dlinebuf(delayLineSize) = Inputsample;              \n    \n    % shift buffer so that newer samples move toward index 1\n    dlinebuf = circshift(dlinebuf, 1);  \n    \nend\n\n\n% Listen to the input and output\n\n% sound(x, Fs);   % Uncomment to listen to the original clean guitar\n% sound(y, Fs);   % Uncomment to listen to the chorused guitar \n\n% From listening, the chorus makes the guitar sound fuller and slightly\n% wider and feels like multiple guitars playing,\n% while the original track sounds clean."}, {"name": "stereoChorus.m", "desc": "Stereo chorus", "src": "%-------------------------------------------------------------------------\n% Multi-Voice Stereo Chorus\n%\n% This script creates a stereo chorus effect using many modulated delay\n% lines for each channel. \n%\n%\n% Used parameters: \n%\n% Centre delay for each voice \n% CentreDelay = [0.020  0.025  0.030  0.022]; % in seconds\n%\n% Swing depth for each voice \n% SwingTime = [0.005  0.006  0.004  0.007]; % in seconds\n%\n% LFO rates for each voice  \n% LFO = [0.4    0.6    0.8    1.0]; % in Hz\n%\n% Gain for each voice (effect strength)\n% VoiceGain = [0.6    0.6    0.6    0.6];\n%\n%\n% Hrishikesh N Raj, 6/12/2025\n%-------------------------------------------------------------------------\n\nclear;\nclose all;\nclc;\n\n\n% Load stereo audio\n\n[audio, Fs] = audioread(\"Slow Dancing In The Burning Room - John Mayer Isolated Guitar.wav\");\n\n% Ensure stereo input if mono\nif size(audio,2) == 1\n    audio = [audio audio];   % duplicate mono into stereo\nend\n\nLeft  = audio(:,1);\nRight = audio(:,2);\n\nL = length(Left);\n\n\n% Chorus voice parameters \n\n% To add more voices, just add more values to these vectors.\nNumVoices = 4;\n\n% Centre delay for each voice \nCentreDelay = [0.020  0.025  0.030  0.022]; % in seconds\n\n% Swing depth for each voice \nSwingTime = [0.005  0.006  0.004  0.007]; % in seconds\n\n% LFO rates for each voice  \nLFO = [0.4    0.6    0.8    1.0]; % in Hz\n\n% Gain for each voice (effect strength)\nVoiceGain = [0.6    0.6    0.6    0.6];\n\n\n% Convert all delays and depths from seconds to samples\nCentreDelaySamples = CentreDelay * Fs;\nSwingTimeSamples   = SwingTime * Fs;\n\n% Maximum delay needed \nMaxDelay = ceil( max(CentreDelaySamples + abs(SwingTimeSamples)) );\n\n\n% Pre-allocating stereo delay buffers\nDelayBuffer_L = zeros(MaxDelay, 1);\nDelayBuffer_R = zeros(MaxDelay, 1);\n\n% output vectors\nOut_L = zeros(L,1);\nOut_R = zeros(L,1);\n\n\n% Pre-computing the delay for each voice over the whole signal \n\nn = (1:L);  % sample index\n\nLFO_matrix = zeros(NumVoices, L);\n\nfor k = 1:NumVoices\n    LFO_matrix(k,:) = CentreDelaySamples(k) + SwingTimeSamples(k) * sin( 2*pi*LFO(k) * (n/Fs) );\nend\n\n% Rounding to integer\nLFO_matrix = round(LFO_matrix);\n\n\n% Mainloop\nfor nIndex = 1:L\n    \n    % read the current input samples for left and right\n    In_L = Left(nIndex);\n    In_R = Right(nIndex);\n\n    % start the output at just the input \n    OutSample_L = In_L;\n    OutSample_R = In_R;\n\n    % go through every chorus voice\n    for k = 1:NumVoices\n        \n        % current delay for this voice at time nIndex\n        Dk = LFO_matrix(k, nIndex);\n        \n        % keep the delay inside the buffer range\n        if Dk < 1\n            Dk = 1;\n        elseif Dk > MaxDelay\n            Dk = MaxDelay;\n        end\n\n        % read delayed samples from the delay buffers\n        Delay_L = DelayBuffer_L(Dk);\n        Delay_R = DelayBuffer_R(Dk);\n\n        % add the delayed samples into the output sample\n        OutSample_L = OutSample_L + VoiceGain(k) * Delay_L;\n        OutSample_R = OutSample_R + VoiceGain(k) * Delay_R;\n\n    end\n\n\n    % store output samples\n    Out_L(nIndex) = OutSample_L;\n    Out_R(nIndex) = OutSample_R;\n\n    % write current input sample at the end of the delay buffers\n    DelayBuffer_L(MaxDelay) = In_L;\n    DelayBuffer_R(MaxDelay) = In_R;\n\n    % circular shift both buffers by 1 \n    DelayBuffer_L = circshift(DelayBuffer_L, 1);\n    DelayBuffer_R = circshift(DelayBuffer_R, 1);\n\nend\n\n\n% Combine stereo output\ny = [Out_L Out_R];\n\n\n% Listen (uncomment)\nsound(y, Fs);\n% Feels like the guitar sounds much more wider, alive and has texture."}];
+  }
+  componentWillUnmount() { this.a.forEach((el) => { try { el.pause(); } catch (e) {} }); }
+  pick(i) {
+    const { mode, playing } = this.state;
+    if (i === mode) return;
+    const from = this.a[mode], to = this.a[i];
+    const t = from ? from.currentTime : 0;
+    if (from) from.pause();
+    if (to) { try { to.currentTime = t; } catch (e) {} if (playing) to.play().catch(() => this.setState({ playing: false })); }
+    this.setState({ mode: i });
+  }
+  renderVals() {
+    const st = this.state;
+    const names = ['Original', 'Comb, feedforward', 'Comb, feedback', 'Flanger', 'Chorus', 'Stereo chorus'];
+    const params = [
+      [],
+      [{ v: 'Delay 30 ms', d: 'how late the copy arrives' }, { v: 'g = 0.5', d: 'copy at half the level' }],
+      [{ v: 'Delay 30 ms', d: 'time between repeats' }, { v: 'g = 0.5', d: 'each repeat half as loud' }],
+      [{ v: 'Delay 0–5 ms', d: 'how late the copy arrives' }, { v: 'LFO 0.8 Hz', d: 'sweeps per second' }, { v: 'g = 0.8', d: 'level of the copy' }],
+      [{ v: 'Delay 20 / 30 ms', d: 'how late each copy arrives' }, { v: '± 5 / 7 ms', d: 'how far each delay drifts' }, { v: 'LFO 0.5 / 0.7 Hz', d: 'how fast they drift' }, { v: 'g = 0.6', d: 'level of each copy' }],
+      [{ v: '4 voices', d: 'copies per channel' }, { v: 'Delay 20–30 ms', d: 'how late each copy arrives' }, { v: '± 4–7 ms', d: 'how far each delay drifts' }, { v: 'LFO 0.4–1.0 Hz', d: 'how fast they drift' }, { v: 'g = 0.6', d: 'level of each copy' }]
+    ];
+    const descs = [
+      'The clean guitar.',
+      'The guitar turns hollow and boxy, as if heard through a tube.',
+      'Each note rings on with a metallic buzz.',
+      'A slow whoosh sweeps up and down through the guitar.',
+      'The guitar thickens, as if two players were doubling the part.',
+      'The guitar becomes fuller and shimmers, like a small group playing together.'
+    ];
+    const hows = [
+      '',
+      'How: a copy delayed by 30 ms is added back, so some frequencies line up and others cancel.',
+      'How: the output is fed back into the delay, so the copy keeps returning, quieter each time.',
+      'How: a very short delay is slowly swept, so the cancelled frequencies glide up and down.',
+      'How: two copies with slowly wobbling delays are mixed in; the wobble also bends their pitch slightly.',
+      'How: four wobbling copies per channel, each moving at its own speed.'
+    ];
+    const fmt = (s) => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+    const FILES = this.FILES, cur = FILES[st.file] || FILES[0];
+    const split = (ln) => { let q = false; for (let i = 0; i < ln.length; i++) { const ch = ln[i]; if (ch === "'") { const prev = ln[i - 1]; if (q || !(prev && /[\w\])}.']/.test(prev))) q = !q; } else if (ch === '%' && !q) return [ln.slice(0, i), ln.slice(i)]; } return [ln, '']; };
+    const lines = cur.src.split('\n').map((ln, i) => { const [c, m] = split(ln); return { n: i + 1, c, m }; });
+    const d = st.dur || 1;
+    return {
+      modes: names.map((name, i) => ({ name, on: st.mode === i ? 'true' : 'false', pick: () => this.pick(i) })),
+      pset: params[st.mode], descLine: descs[st.mode], howLine: hows[st.mode],
+      playIcon: st.playing ? 'II' : '▶', playLabel: st.playing ? 'Pause' : 'Play',
+      timeLabel: fmt(st.t) + ' / ' + fmt(d), progress: Math.min(100, st.t / d * 100).toFixed(2) + '%',
+      setA0: this.setA0, setA1: this.setA1, setA2: this.setA2, setA3: this.setA3, setA4: this.setA4, setA5: this.setA5,
+      meta: (e) => { if (e.currentTarget === this.a[0]) this.setState({ dur: e.currentTarget.duration }); },
+      tick: (e) => { if (e.currentTarget === this.a[this.state.mode]) this.setState({ t: e.currentTarget.currentTime }); },
+      ended: (e) => { if (e.currentTarget === this.a[this.state.mode]) this.setState({ playing: false, t: 0 }); },
+      togglePlay: () => {
+        const el = this.a[st.mode]; if (!el) return;
+        if (st.playing) { el.pause(); this.setState({ playing: false }); return; }
+        this.a.forEach((o) => { if (o && o !== el) o.pause(); });
+        const go = () => el.play().then(() => this.setState({ playing: true }));
+        if (el.error || el.readyState === 0) { try { el.load(); } catch (e) {} }
+        go().catch(() => { try { el.load(); } catch (e) {} setTimeout(() => go().catch(() => this.setState({ playing: false })), 300); });
+      },
+      files: FILES.map((f, i) => ({ name: f.desc, on: st.file === i ? 'true' : 'false', pick: () => this.setState({ file: i, copied: false }) })),
+      lines, fileName: cur.desc, lineCount: lines.length,
+      copyLabel: st.copied ? 'Copied' : 'Copy',
+      copy: () => { try { navigator.clipboard.writeText(cur.src).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} }
+    };
+  }
+}
+
+DC.mount(Component);
+</script>
+</body>
+</html>

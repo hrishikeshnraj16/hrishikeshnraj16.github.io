@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive sound environment — Hrishikesh Raj</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&amp;family=DM+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#0b0b0a;color:#ebe6dc;font-family:Manrope,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ebe6dc;text-decoration:none;transition:color .4s ease,opacity .4s ease}
+a:hover{color:#c9a25a}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.muted{color:#77736c}
+.wrap{max-width:1230px;margin:0 auto}
+.navl{color:#8a8780;padding:10px 0}.navl:hover{color:#c9a25a}
+.fade{opacity:0;animation:fade 1.4s ease forwards}.d1{animation-delay:.35s}
+@keyframes fade{to{opacity:1}}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:inline-block;transform:translateY(110%);animation:up 1.3s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes up{to{transform:none}}
+.rows:hover .row{opacity:.4}.rows .row:hover{opacity:1;color:#ebe6dc}
+.row{transition:opacity .4s ease}
+a:focus-visible{outline:1px solid #ebe6dc;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;opacity:1;transform:none !important}}
+.cap{font-size:11px;font-weight:400}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:18px;border-top:1px solid #1e1e1c}
+.meta div{display:flex;flex-direction:column;gap:4px}
+.nextp{color:#ebe6dc;transition:color .6s ease}.nextp:hover{color:#4a4945}
+@media (max-width:640px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hnav{grid-template-columns:minmax(0,1fr) auto !important}.hnav .yr{display:none}}
+
+.tnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:56px;font-size:11px}
+.tnav nav{display:flex;gap:clamp(16px,2.6vw,36px)}
+.tnav nav a{opacity:.62;transition:opacity .4s}.tnav nav a:hover{opacity:1;color:#ebe6dc}
+.tnav nav a::before{content:"\25CB";margin-right:6px;font-size:8px;vertical-align:1px;opacity:.6}
+.tbtn{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:2px;background:#c9a25a;color:#0b0b0a !important;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:gap .5s cubic-bezier(.22,1,.36,1)}
+.tbtn:hover{gap:12px}
+h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !important;letter-spacing:-.04em !important}
+.lband{background:#121211;color:#ebe6dc}
+.lband a{color:#ebe6dc}
+.lband .muted{color:#77736c}
+.lband .nextp:hover{color:#c9a25a}
+.tmail{color:#c9a25a !important}
+.tmail:hover{color:#ebe6dc !important}
+@media (max-width:640px){.tnav nav{display:none}.tnav{grid-template-columns:1fr auto}}
+
+.wrap{max-width:none !important}
+.plab{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#77736c;padding-bottom:14px;border-bottom:1px solid rgba(235,230,220,.11)}
+.plab a{color:#77736c}.plab a:hover{color:#c9a25a}
+.pt{margin:56px 0 0;font-size:clamp(2.2rem,3.8vw,3.44rem);line-height:1.05;color:#ebe6dc}
+.cband{background:#121211;color:#ebe6dc}
+.cband a{color:#ebe6dc}.cband a:hover{color:#c9a25a}
+.cband .muted{color:#77736c}
+.cband .code{background:#0b0b0a;border-color:rgba(235,230,220,.08) !important;color:#d9d4ca}
+.cband .code .cm{color:#6f6b64}
+.cband .code .no{color:#45433f}
+.cband .seg{border-color:rgba(235,230,220,.15)}
+.cband .seg button{color:#77736c}
+.cband .seg button:hover{color:#ebe6dc}
+.cband .seg[role=tablist] button[aria-pressed=true]{background:#ebe6dc;color:#0b0b0a}
+.cband .btn{border-color:rgba(235,230,220,.18);color:#ebe6dc}
+.cband .btn:hover{border-color:#c9a25a;color:#c9a25a}
+.cband .clab{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid rgba(235,230,220,.1)}
+.nextp:hover{color:#c9a25a !important}
+.fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
+.fb a{color:#77736c}.fb a:hover{color:#c9a25a}
+.intro{font-family:Manrope,sans-serif;font-weight:300}
+</style>
+<style>
+.demo-cta{display:inline-flex;align-items:center;padding:11px 24px;border-radius:999px;border:1px solid rgba(201,162,90,.6);color:#c9a25a !important;font-size:14px;transition:background .35s ease,color .35s ease,border-color .35s ease}.demo-cta:hover{background:#c9a25a;color:#121110 !important;border-color:#c9a25a}
+</style>
+
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; padding: 0 clamp(20px, 3.2vw, 48px); font-size: 13px; line-height: 1.6">
+
+<header class="tnav fade">
+<a href="index.html">Hrishikesh Raj</a>
+<nav aria-label="Primary"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+<a class="tbtn" href="index.html#contact">Get in touch <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</header>
+
+<section class="wrap" style="padding: 14vh 0 8vh">
+<div class="plab fade"><a href="index.html#work">&larr; All work</a><span>Unity &middot; Wwise</span></div>
+<h1 class="pt dsp"><span class="ln"><span>Interactive sound environment</span></span></h1>
+<p class="fade d1 intro" style="margin: 28px 0 0; max-width: 560px; font-size: 15px; line-height: 1.8; color: #8f8d86">An atmospheric exploration of sound and environmental storytelling in a dystopian digital world. Built in Unity, with all sound designed and implemented in Wwise.</p>
+<div class="meta cap fade d1"><div><span class="muted">Type</span><span>Interactive sound world</span></div><div><span class="muted">Tools</span><span>Unity · Wwise</span></div><div><span class="muted">Form</span><span>Walking simulator</span></div><div><span class="muted">Year</span><span>2025</span></div></div>
+</section>
+
+<section class="cband fade d1" style="margin: 40px calc(-1 * clamp(20px, 3.2vw, 48px)) 0; padding: clamp(56px, 7vw, 96px) clamp(20px, 3.2vw, 48px); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<a class="demo-cta" href="https://hrishikeshnraj.itch.io/cyberworld-interactive-sound-environment-demo" target="_blank" rel="noopener">&#9654;&ensp;Play the demo</a>
+<span class="muted" style="font-size: 12px">Opens on itch.io ↗</span>
+</div>
+</section>
+
+<footer style="padding: 120px 0 22px; text-align: center">
+<a class="nextp" href="KarplusStrong.html" style="display: inline-flex; flex-direction: column; align-items: center; gap: 16px"><span class="cap muted">Plucked string model</span><span class="dsp" style="font-size: clamp(40px, 6vw, 84px); line-height: 1">Next project</span></a>
+<div class="fb"><a href="index.html">&larr; Home</a><a href="mailto:hrishikeshnraj16@gmail.com">hrishikeshnraj16@gmail.com</a></div>
+</footer>
+
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+DC.mount(Component);
+</script>
+</body>
+</html>
