@@ -66,7 +66,7 @@ h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !import
 .fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
 .fb a{color:#77736c}.fb a:hover{color:#c9a25a}
 .intro{font-family:Manrope,sans-serif;font-weight:300}
-@media (max-width:640px){section.wrap[style*="14vh"]{padding:9vh 0 4vh !important}.meta{display:none !important}.play{border-color:#c9a25a !important}}</style>
+@media (max-width:640px){section.wrap[style*="14vh"]{padding:9vh 0 4vh !important}.meta{display:none !important}.play{border-color:#c9a25a !important}}.play{font-size:0 !important;position:relative}.play::before{content:"";position:absolute;left:50%;top:50%;box-sizing:border-box;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;transform:translate(-38%,-50%)}.play[aria-label="Pause"]::before{width:10px;height:12px;border-width:0 3px;border-color:currentColor;transform:translate(-50%,-50%)}.demo-cta .tri{display:inline-block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-right:9px;vertical-align:1px}</style>
 <style>
 .demo-cta{display:inline-flex;align-items:center;padding:11px 24px;border-radius:999px;border:1px solid rgba(201,162,90,.6);color:#c9a25a !important;font-size:14px;transition:background .35s ease,color .35s ease,border-color .35s ease}.demo-cta:hover{background:#c9a25a;color:#121110 !important;border-color:#c9a25a}
 </style>
@@ -94,7 +94,7 @@ h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !import
 
 <section class="cband fade d1" style="margin: 40px calc(-1 * clamp(20px, 3.2vw, 48px)) 0; padding: clamp(56px, 7vw, 96px) clamp(20px, 3.2vw, 48px); display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
-<a class="demo-cta" href="https://hrishikeshnraj.itch.io/cyberworld-interactive-sound-environment-demo" target="_blank" rel="noopener">&#9654;&#xFE0E;&ensp;Play the demo</a>
+<a class="demo-cta" href="https://hrishikeshnraj.itch.io/cyberworld-interactive-sound-environment-demo" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>Play the demo</a>
 <span class="muted" style="font-size: 12px">Opens on itch.io ↗</span>
 </div>
 </section>
