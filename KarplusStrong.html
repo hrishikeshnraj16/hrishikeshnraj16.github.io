@@ -110,7 +110,7 @@ h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !import
 .fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
 .fb a{color:#77736c}.fb a:hover{color:#c9a25a}
 .intro{font-family:Manrope,sans-serif;font-weight:300}
-
+@media (max-width:640px){section.wrap[style*="14vh"]{padding:9vh 0 4vh !important}.meta{display:none !important}.play{border-color:#c9a25a !important}}
 .strings{display:flex;flex-direction:column;gap:0;margin-top:20px;max-width:760px}
 .str{display:grid;grid-template-columns:44px 1fr;align-items:center;height:34px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
 .str .nm{font-size:11px;color:#77736c;transition:color .3s}
@@ -270,7 +270,7 @@ class Component extends DCLogic {
     const vals = {
       modes: D.modes.map((m, i) => ({ name: m.name, on: st.mode === i ? 'true' : 'false', pick: () => this.pickMode(i) })),
       descLine: M.desc, howLine: M.how, pset: M.p.map((p) => ({ v: p[0], d: p[1] })),
-      playIcon: st.playing ? 'II' : '\u25B6', playLabel: st.playing ? 'Pause' : 'Play',
+      playIcon: st.playing ? 'II' : '\u25B6\uFE0E', playLabel: st.playing ? 'Pause' : 'Play',
       timeLabel: fmt(st.t) + ' / ' + fmt(d), progress: Math.min(100, st.t / d * 100).toFixed(2) + '%',
       meta: (e) => { if (e.currentTarget === this.a) this.setState({ dur: e.currentTarget.duration }); },
       tick: (e) => { if (e.currentTarget === this.a) this.setState({ t: e.currentTarget.currentTime }); },

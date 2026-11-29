@@ -110,7 +110,7 @@ h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !import
 .fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
 .fb a{color:#77736c}.fb a:hover{color:#c9a25a}
 .intro{font-family:Manrope,sans-serif;font-weight:300}
-</style>
+@media (max-width:640px){section.wrap[style*="14vh"]{padding:9vh 0 4vh !important}.meta{display:none !important}.play{border-color:#c9a25a !important}}</style>
 <style>
 .wrap .doc{max-width:900px;margin:0 auto;background:#f4f1ea;color:#1d1c1a;border-radius:2px;padding:clamp(28px,6vw,72px) clamp(22px,6vw,80px);box-shadow:0 30px 80px rgba(0,0,0,.45);font-family:Georgia,'Iowan Old Style','Times New Roman',serif}
 .doc h2{display:flex;gap:14px;align-items:baseline;margin:52px 0 14px;font-size:20px;font-weight:400;color:#1d1c1a}
@@ -245,7 +245,7 @@ class Component extends DCLogic {
     const vals = {
       modes: D.modes.map((m, i) => ({ name: m.name, on: st.mode === i ? 'true' : 'false', pick: () => this.pickMode(i) })),
       descLine: M.desc, howLine: M.how, curvePath: M.curve || 'M0 0', curveLabel: M.curve ? M.name + ' vs the real filter' : 'The real filter', pset: M.p.map((p) => ({ v: p[0], d: p[1] })),
-      playIcon: st.playing ? 'II' : '\u25B6', playLabel: st.playing ? 'Pause' : 'Play',
+      playIcon: st.playing ? 'II' : '\u25B6\uFE0E', playLabel: st.playing ? 'Pause' : 'Play',
       timeLabel: fmt(st.t) + ' / ' + fmt(d), progress: Math.min(100, st.t / d * 100).toFixed(2) + '%',
       meta: (e) => { if (e.currentTarget === this.a) this.setState({ dur: e.currentTarget.duration }); },
       tick: (e) => { if (e.currentTarget === this.a) this.setState({ t: e.currentTarget.currentTime }); },

@@ -108,7 +108,7 @@ h1,.dsp{font-family:Manrope,sans-serif;font-stretch:100%;font-weight:600 !import
 .fb{display:flex;justify-content:space-between;gap:16px;padding-top:18px;font-size:10px;color:#77736c;margin-top:110px}
 .fb a{color:#77736c}.fb a:hover{color:#c9a25a}
 .intro{font-family:Manrope,sans-serif;font-weight:300}
-</style>
+@media (max-width:640px){section.wrap[style*="14vh"]{padding:9vh 0 4vh !important}.meta{display:none !important}.play{border-color:#c9a25a !important}}</style>
 
 <link rel="icon" href="data:,">
 </head>
@@ -206,7 +206,7 @@ class Component extends DCLogic {
       copyLabel: this.state.copied ? 'Copied' : 'Copy',
       copy: () => { try { navigator.clipboard.writeText(cur.src).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} },
       modes: names.map((name, i) => ({ name, on: st.mode === i ? 'true' : 'false', pick: () => this.pick(i) })),
-      playIcon: st.playing ? 'II' : '▶', playLabel: st.playing ? 'Pause' : 'Play',
+      playIcon: st.playing ? 'II' : '▶\uFE0E', playLabel: st.playing ? 'Pause' : 'Play',
       timeLabel: fmt(st.t) + ' / ' + fmt(d), progress: Math.min(100, st.t / d * 100).toFixed(2) + '%',
       setA0: this.setA0, setA1: this.setA1, setA2: this.setA2,
       meta: (e) => { const i = this.a.indexOf(e.currentTarget); if (i < 0) return; const dur = this.state.dur.slice(); dur[i] = e.currentTarget.duration; this.setState({ dur }); },
